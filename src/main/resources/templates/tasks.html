@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h1>Список задач</h1>
+
+<ul>
+    <li th:each="task : ${tasks}">
+        <span th:text="${task.id}"></span>
+        -
+        <span th:text="${task.title}"></span>
+        [
+        <span th:text="${task.status}"></span>
+        ]
+    </li>
+</ul>
+
+<h2>Создать задачу</h2>
+<form th:action="@{/tasks/create}" method="post">
+    <label>Заголовок:
+        <input type="text" name="title">
+    </label><br>
+    <label>Описание:
+        <textarea name="description"></textarea>
+    </label><br>
+    <button type="submit">Создать</button>
+</form>
+</body>
+</html>

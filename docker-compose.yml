@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: task_postgres
+    environment:
+      POSTGRES_DB: taskdb          # имя базы
+      POSTGRES_USER: taskuser      # пользователь
+      POSTGRES_PASSWORD: taskpass  # пароль
+    ports:
+      - "5432:5432"                # чтобы подключаться из IDE: localhost:5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  app:
+    build: .
+    container_name: task_app
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/taskdb
+      SPRING_DATASOURCE_USERNAME: taskuser
+      SPRING_DATASOURCE_PASSWORD: taskpass
+      SERVER_PORT: 8081
+    ports:
+      - "8081:8081"                # веб-интерфейс: http://localhost:8081
+    restart: unless-stopped
+
+volumes:
+  pgdata:
