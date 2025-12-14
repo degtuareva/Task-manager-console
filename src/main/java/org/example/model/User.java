@@ -1,4 +1,5 @@
 package org.example.model;
+
 //Здесь SRP: каждая модель отвечает только за данные своей сущности
 public class User {
     private final long id;

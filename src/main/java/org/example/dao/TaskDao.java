@@ -8,8 +8,12 @@ import java.util.Optional;
 
 public interface TaskDao {
     Task save(Task task);
+
     Optional<Task> findById(long id);
+
     List<Task> findAll();
+
     List<Task> findByStatus(TaskStatus status);
-    List<Task>findByAssigneeId(long assigneeId);
+
+    List<Task> findByAssigneeId(long assigneeId);
 }

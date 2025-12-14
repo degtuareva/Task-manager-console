@@ -13,23 +13,23 @@ import java.util.stream.Collectors;
 @Repository
 public class InMemoryCommentDao implements CommentDao {
     private final Map<Long, Comment> storage = new HashMap<>();
-    private long seq=1L;
+    private long seq = 1L;
 
     @Override
     public Comment save(Comment comment) {
-        Comment toSave=comment;
-        if(comment.getId()==0L){
-            toSave=new Comment(seq++,comment.getTaskId(),
+        Comment toSave = comment;
+        if (comment.getId() == 0L) {
+            toSave = new Comment(seq++, comment.getTaskId(),
                     comment.getAuthorId(), comment.getText());
         }
-        storage.put(toSave.getId(),toSave);
+        storage.put(toSave.getId(), toSave);
         return toSave;
     }
 
     @Override
     public List<Comment> findByTaskId(long taskId) {
         return storage.values().stream()
-                .filter(c->c.getTaskId()==taskId)
+                .filter(c -> c.getTaskId() == taskId)
                 .collect(Collectors.toList());
     }
 }

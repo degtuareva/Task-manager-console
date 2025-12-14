@@ -6,5 +6,6 @@ import java.util.List;
 
 public interface CommentDao {
     Comment save(Comment comment);
+
     List<Comment> findByTaskId(long taskId);
 }

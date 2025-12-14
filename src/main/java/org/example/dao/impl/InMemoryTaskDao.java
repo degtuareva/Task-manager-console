@@ -17,17 +17,17 @@ import java.util.stream.Collectors;
 public class InMemoryTaskDao implements TaskDao {
 
     private final Map<Long, Task> storage = new HashMap<>();
-    private long seq=1L;
+    private long seq = 1L;
 
     @Override
     public Task save(Task task) {
-        Task toSave=task;
+        Task toSave = task;
 
-        if (task.getId()==0L){
-        toSave=new Task(seq++,task.getTitle(),task.getDescription(),
-                task.getStatus(),task.getAssigneeId());
-}
-    storage.put(toSave.getId(),toSave);
+        if (task.getId() == 0L) {
+            toSave = new Task(seq++, task.getTitle(), task.getDescription(),
+                    task.getStatus(), task.getAssigneeId());
+        }
+        storage.put(toSave.getId(), toSave);
         return toSave;
     }
 
@@ -44,14 +44,14 @@ public class InMemoryTaskDao implements TaskDao {
     @Override
     public List<Task> findByStatus(TaskStatus status) {
         return storage.values().stream()
-                .filter(t->t.getStatus()==status)
+                .filter(t -> t.getStatus() == status)
                 .collect(Collectors.toList());
     }
 
     @Override
     public List<Task> findByAssigneeId(long assigneeId) {
         return storage.values().stream()
-                .filter(t-> Objects.equals(t.getAssigneeId(),assigneeId))
+                .filter(t -> Objects.equals(t.getAssigneeId(), assigneeId))
                 .collect(Collectors.toList());
     }
 }

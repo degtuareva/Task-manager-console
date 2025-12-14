@@ -1,6 +1,5 @@
 package org.example.dao.impl;
 
-import org.example.dao.impl.InMemoryTaskDao;
 import org.example.model.Task;
 import org.example.model.TaskStatus;
 import org.junit.jupiter.api.BeforeEach;

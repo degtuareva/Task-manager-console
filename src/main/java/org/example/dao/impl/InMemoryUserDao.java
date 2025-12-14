@@ -12,15 +12,15 @@ import java.util.Optional;
 
 @Repository
 public class InMemoryUserDao implements UserDao {
-    private final Map<Long, User> storage=new HashMap<>();
-    private long seq=1L;
+    private final Map<Long, User> storage = new HashMap<>();
+    private long seq = 1L;
 
 
     @Override
     public User save(User user) {
-        User toSave=user;
-        if(user.getId()==0L){
-            toSave=new User(seq++, user.getUsername(), user.getPassword(), user.getRole());
+        User toSave = user;
+        if (user.getId() == 0L) {
+            toSave = new User(seq++, user.getUsername(), user.getPassword(), user.getRole());
         }
         storage.put(toSave.getId(), toSave);
         return toSave;
@@ -30,7 +30,8 @@ public class InMemoryUserDao implements UserDao {
     public Optional<User> findById(long id) {
         return Optional.ofNullable(storage.get(id));
     }
-@Override
+
+    @Override
     public Optional<User> findByUsername(String username) {
         return storage.values()
                 .stream()

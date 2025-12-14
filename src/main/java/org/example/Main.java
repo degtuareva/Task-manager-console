@@ -1,9 +1,9 @@
 package org.example;
 
 import org.example.console.TaskManagerConsole;
+import org.example.dao.impl.InMemoryCommentDao;
 import org.example.dao.impl.InMemoryTaskDao;
 import org.example.dao.impl.InMemoryUserDao;
-import org.example.dao.impl.InMemoryCommentDao;
 import org.example.service.AuthService;
 import org.example.service.TaskService;
 

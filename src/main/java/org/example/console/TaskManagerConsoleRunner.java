@@ -15,7 +15,7 @@ public class TaskManagerConsoleRunner implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-       TaskManagerConsole ui=new TaskManagerConsole(authService,taskService);
-       ui.run();
+        TaskManagerConsole ui = new TaskManagerConsole(authService, taskService);
+        ui.run();
     }
 }
